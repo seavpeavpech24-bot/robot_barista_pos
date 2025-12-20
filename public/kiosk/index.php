@@ -17,7 +17,7 @@ if (isset($_GET['lang'])) {
     exit;
 }
 
-// Get settings
+// Get settings including UI customization
 $sql = "SELECT * FROM settings";
 $stmt = $db->query($sql);
 $settingsData = $stmt->fetchAll();
@@ -26,6 +26,13 @@ foreach ($settingsData as $setting) {
     $settings[$setting['setting_key']] = $setting['setting_value'];
 }
 $exchangeRate = $settings['exchange_rate_usd_to_khr'] ?? 4100;
+
+// UI Customization settings
+$navbarColor = $settings['ui_navbar_color'] ?? '#16a34a';
+$bgColor = $settings['ui_bg_color'] ?? '#f3f4f6';
+$primaryColor = $settings['ui_primary_color'] ?? '#16a34a';
+$businessName = $settings['business_name'] ?? 'Robot Barista';
+$bgImage = $settings['ui_bg_image'] ?? '';
 
 // Get categories
 $sql = "SELECT * FROM categories WHERE is_active = 1 ORDER BY display_order, name";
@@ -65,9 +72,41 @@ $currentLang = getLang();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= t('robot_barista') ?> - <?= t('self_service_kiosk') ?></title>
+    <title><?= htmlspecialchars($businessName) ?> - <?= t('self_service_kiosk') ?></title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --navbar-color: <?= $navbarColor ?>;
+            --bg-color: <?= $bgColor ?>;
+            --primary-color: <?= $primaryColor ?>;
+        }
+        body {
+            background-color: var(--bg-color);
+            <?php if (!empty($bgImage)): ?>
+            background-image: url('../../public/uploads/<?= htmlspecialchars($bgImage) ?>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            <?php endif; ?>
+        }
+        .custom-navbar {
+            background: linear-gradient(to right, var(--navbar-color), var(--navbar-color));
+            filter: brightness(0.95);
+        }
+        .custom-primary {
+            background-color: var(--primary-color);
+        }
+        .custom-primary-text {
+            color: var(--primary-color);
+        }
+        .custom-primary-hover:hover {
+            background-color: var(--primary-color);
+            opacity: 0.9;
+        }
+    </style>
     
     <!-- Khmer font -->
     <?php if ($currentLang === 'kh'): ?>
@@ -87,26 +126,26 @@ $currentLang = getLang();
     <!-- Prefetch product page -->
     <link rel="prefetch" href="product.php">
 </head>
-<body class="bg-gray-100">
+<body>
     <!-- Header -->
-    <header class="bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-lg">
+    <header class="custom-navbar text-white shadow-lg">
         <div class="container mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-3">
                 <i class="fas fa-robot text-4xl"></i>
                 <div>
-                    <h1 class="text-2xl font-bold"><?= t('robot_barista') ?></h1>
+                    <h1 class="text-2xl font-bold"><?= htmlspecialchars($businessName) ?></h1>
                     <p class="text-sm opacity-90"><?= t('self_service_kiosk') ?></p>
                 </div>
             </div>
             <div class="flex items-center space-x-2">
                 <!-- Language Switcher -->
                 <a href="?lang=<?= $currentLang === 'en' ? 'kh' : 'en' ?><?= $categoryId ? '&category=' . $categoryId : '' ?>" 
-                   class="bg-white text-orange-600 px-4 py-2 rounded-lg font-semibold hover:bg-orange-50 transition">
+                   class="bg-white px-4 py-2 rounded-lg font-semibold hover:bg-opacity-90 transition custom-primary-text">
                     <i class="fas fa-language"></i> <?= $currentLang === 'en' ? 'ខ្មែរ' : 'EN' ?>
                 </a>
                 <!-- Currency Switcher -->
                 <a href="?currency=<?= $currency === 'USD' ? 'KHR' : 'USD' ?><?= $categoryId ? '&category=' . $categoryId : '' ?>" 
-                   class="bg-white text-orange-600 px-4 py-2 rounded-lg font-semibold hover:bg-orange-50 transition">
+                   class="bg-white px-4 py-2 rounded-lg font-semibold hover:bg-opacity-90 transition custom-primary-text">
                     <i class="fas fa-<?= $currency === 'USD' ? 'dollar-sign' : 'coins' ?>"></i> <?= $currency ?>
                 </a>
             </div>
@@ -117,12 +156,12 @@ $currentLang = getLang();
     <main class="container mx-auto px-4 py-6">
         <!-- Categories -->
         <div class="flex space-x-3 mb-6 overflow-x-auto pb-2">
-            <a href="index.php" class="px-6 py-3 rounded-lg font-semibold whitespace-nowrap <?= !$categoryId ? 'bg-orange-600 text-white' : 'bg-white hover:bg-orange-100' ?>">
+            <a href="index.php" class="px-6 py-3 rounded-lg font-semibold whitespace-nowrap <?= !$categoryId ? 'custom-primary text-white' : 'bg-white custom-primary-hover' ?>">
                 <i class="fas fa-th"></i> <?= t('all') ?>
             </a>
             <?php foreach ($categories as $cat): ?>
             <a href="?category=<?= $cat['id'] ?>" 
-               class="px-6 py-3 rounded-lg font-semibold whitespace-nowrap <?= $categoryId == $cat['id'] ? 'bg-orange-600 text-white' : 'bg-white hover:bg-orange-100' ?>">
+               class="px-6 py-3 rounded-lg font-semibold whitespace-nowrap <?= $categoryId == $cat['id'] ? 'custom-primary text-white' : 'bg-white custom-primary-hover' ?>">
                 <i class="fas fa-coffee"></i> <?= htmlspecialchars($cat['name']) ?>
             </a>
             <?php endforeach; ?>
@@ -143,7 +182,7 @@ $currentLang = getLang();
                 <div class="p-4">
                     <h3 class="font-bold text-lg mb-2"><?= htmlspecialchars($product['name']) ?></h3>
                     <p class="text-gray-600 text-sm mb-2 line-clamp-2"><?= htmlspecialchars($product['description'] ?? '') ?></p>
-                    <p class="text-orange-600 font-bold text-xl">
+                    <p class="font-bold text-xl custom-primary-text">
                         <?= $symbol ?><?= $currency === 'USD' ? number_format($price, 2) : number_format($price, 0) ?>
                     </p>
                 </div>
@@ -174,7 +213,7 @@ $currentLang = getLang();
                     // Show loading indicator
                     const loader = document.createElement('div');
                     loader.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;';
-                    loader.innerHTML = '<div style="border: 4px solid #f3f4f6; border-top: 4px solid #ea580c; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite;"></div>';
+                    loader.innerHTML = '<div style="border: 4px solid #f3f4f6; border-top: 4px solid #16a34a; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite;"></div>';
                     document.body.appendChild(loader);
                 });
             });

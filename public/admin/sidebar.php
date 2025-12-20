@@ -32,6 +32,9 @@
         <a href="settings.php" class="block px-4 py-3 hover:bg-gray-700 <?= basename($_SERVER['PHP_SELF']) === 'settings.php' ? 'bg-gray-700' : '' ?>">
             <i class="fas fa-cog"></i> Settings
         </a>
+        <a href="users.php" class="block px-4 py-3 hover:bg-gray-700 <?= basename($_SERVER['PHP_SELF']) === 'users.php' ? 'bg-gray-700' : '' ?>">
+            <i class="fas fa-users"></i> Users
+        </a>
         <a href="logout.php" class="block px-4 py-3 hover:bg-gray-700 mt-4 border-t border-gray-700">
             <i class="fas fa-sign-out-alt"></i> Logout
         </a>

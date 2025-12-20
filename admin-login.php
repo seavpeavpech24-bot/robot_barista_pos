@@ -76,6 +76,12 @@ try {
     $_SESSION['admin_logged_in'] = true;
     $_SESSION['admin_user_id'] = $user['id'];
     $_SESSION['admin_username'] = $user['username'];
+    $_SESSION['admin_role'] = $user['role'];
+    
+    // Update last login
+    $sql = "UPDATE users SET last_login = NOW() WHERE id = :id";
+    $stmt = $db->prepare($sql);
+    $stmt->execute([':id' => $user['id']]);
     
     echo json_encode([
         'success' => true,

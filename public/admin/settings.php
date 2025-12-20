@@ -89,6 +89,7 @@ foreach ($settingsData as $setting) {
                                 <input type="text" name="business_name" 
                                        value="<?= htmlspecialchars($settings['business_name'] ?? '') ?>"
                                        class="w-full border-2 border-gray-300 rounded-lg px-4 py-2">
+                                <p class="text-xs text-gray-500 mt-1">Appears on kiosk, receipts, and bills</p>
                             </div>
                             <div>
                                 <label class="block font-semibold mb-2">Business Address</label>
@@ -102,6 +103,89 @@ foreach ($settingsData as $setting) {
                                        value="<?= htmlspecialchars($settings['business_phone'] ?? '') ?>"
                                        class="w-full border-2 border-gray-300 rounded-lg px-4 py-2">
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- UI Customization -->
+                    <div class="bg-white rounded-lg shadow p-6 mb-6">
+                        <h3 class="text-xl font-bold mb-4">
+                            <i class="fas fa-palette text-pink-600"></i> Kiosk UI Customization
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block font-semibold mb-2">Navbar Color</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="color" name="ui_navbar_color" 
+                                           value="<?= htmlspecialchars($settings['ui_navbar_color'] ?? '#16a34a') ?>"
+                                           class="w-16 h-10 border-2 border-gray-300 rounded cursor-pointer">
+                                    <input type="text" name="ui_navbar_color_text" 
+                                           value="<?= htmlspecialchars($settings['ui_navbar_color'] ?? '#16a34a') ?>"
+                                           class="flex-1 border-2 border-gray-300 rounded-lg px-4 py-2"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-2">Background Color</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="color" name="ui_bg_color" 
+                                           value="<?= htmlspecialchars($settings['ui_bg_color'] ?? '#f3f4f6') ?>"
+                                           class="w-16 h-10 border-2 border-gray-300 rounded cursor-pointer">
+                                    <input type="text" name="ui_bg_color_text" 
+                                           value="<?= htmlspecialchars($settings['ui_bg_color'] ?? '#f3f4f6') ?>"
+                                           class="flex-1 border-2 border-gray-300 rounded-lg px-4 py-2"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-2">Primary/Accent Color</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="color" name="ui_primary_color" 
+                                           value="<?= htmlspecialchars($settings['ui_primary_color'] ?? '#16a34a') ?>"
+                                           class="w-16 h-10 border-2 border-gray-300 rounded cursor-pointer">
+                                    <input type="text" name="ui_primary_color_text" 
+                                           value="<?= htmlspecialchars($settings['ui_primary_color'] ?? '#16a34a') ?>"
+                                           class="flex-1 border-2 border-gray-300 rounded-lg px-4 py-2"
+                                           readonly>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Background Image Upload -->
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <label class="block font-semibold mb-2">
+                                <i class="fas fa-image"></i> Background Image (Optional)
+                            </label>
+                            <p class="text-xs text-gray-500 mb-3">Upload an image to use as kiosk background. Leave empty to use solid color.</p>
+                            
+                            <div id="bgImagePreview" class="mb-3 <?= empty($settings['ui_bg_image'] ?? '') ? 'hidden' : '' ?>">
+                                <div class="relative inline-block">
+                                    <img src="../uploads/<?= htmlspecialchars($settings['ui_bg_image'] ?? '') ?>" 
+                                         alt="Background Preview" 
+                                         class="h-32 rounded-lg border-2 border-gray-300"
+                                         id="bgImagePreviewImg">
+                                    <button type="button" onclick="removeBgImage()" 
+                                            class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600">
+                                        <i class="fas fa-times text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <input type="file" id="bgImageInput" accept="image/*" class="hidden">
+                                <button type="button" onclick="document.getElementById('bgImageInput').click()" 
+                                        class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700">
+                                    <i class="fas fa-upload"></i> Upload Image
+                                </button>
+                                <span id="bgImageStatus" class="text-sm text-gray-600"></span>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">Recommended: 1920x1080px or larger. Max 5MB. JPG, PNG, GIF, WebP</p>
+                        </div>
+                        
+                        <div class="mt-4 p-4 bg-pink-50 rounded-lg">
+                            <p class="text-sm text-pink-800">
+                                <i class="fas fa-info-circle"></i> 
+                                These colors will be applied to the customer-facing kiosk interface
+                            </p>
                         </div>
                     </div>
 
@@ -209,8 +293,186 @@ foreach ($settingsData as $setting) {
                         </button>
                     </div>
                 </form>
+
+                <!-- Change Password Section -->
+                <div class="bg-white rounded-lg shadow p-6 mt-6">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-key text-red-600"></i> Change Password
+                    </h3>
+                    <form id="passwordForm">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block font-semibold mb-2">Current Password</label>
+                                <input type="password" id="current_password" required
+                                       class="w-full border-2 border-gray-300 rounded-lg px-4 py-2">
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-2">New Password</label>
+                                <input type="password" id="new_password" required minlength="6"
+                                       class="w-full border-2 border-gray-300 rounded-lg px-4 py-2">
+                                <p class="text-xs text-gray-500 mt-1">Minimum 6 characters</p>
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-2">Confirm New Password</label>
+                                <input type="password" id="confirm_password" required
+                                       class="w-full border-2 border-gray-300 rounded-lg px-4 py-2">
+                            </div>
+                        </div>
+                        <div id="passwordMessage" class="hidden mt-4 px-4 py-3 rounded"></div>
+                        <div class="mt-4">
+                            <button type="submit" class="bg-red-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-red-700">
+                                <i class="fas fa-lock"></i> Change Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </main>
     </div>
+
+    <script>
+        const BASE_URL = window.location.pathname.substring(0, window.location.pathname.indexOf('/public'));
+
+        // Color picker sync
+        document.querySelectorAll('input[type="color"]').forEach(colorInput => {
+            const textInput = colorInput.nextElementSibling.nextElementSibling;
+            
+            colorInput.addEventListener('input', (e) => {
+                textInput.value = e.target.value;
+            });
+        });
+
+        // Background image upload
+        document.getElementById('bgImageInput').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const statusEl = document.getElementById('bgImageStatus');
+            statusEl.textContent = 'Uploading...';
+            statusEl.className = 'text-sm text-blue-600';
+            
+            const formData = new FormData();
+            formData.append('bg_image', file);
+            
+            try {
+                const response = await fetch('upload-bg-image.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    statusEl.textContent = 'Uploaded successfully!';
+                    statusEl.className = 'text-sm text-green-600';
+                    
+                    // Show preview
+                    document.getElementById('bgImagePreviewImg').src = data.url + '?' + Date.now();
+                    document.getElementById('bgImagePreview').classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        statusEl.textContent = '';
+                    }, 3000);
+                } else {
+                    statusEl.textContent = 'Error: ' + data.error;
+                    statusEl.className = 'text-sm text-red-600';
+                }
+            } catch (error) {
+                statusEl.textContent = 'Upload failed';
+                statusEl.className = 'text-sm text-red-600';
+            }
+            
+            // Reset input
+            e.target.value = '';
+        });
+
+        // Remove background image
+        async function removeBgImage() {
+            if (!confirm('Remove background image?')) return;
+            
+            const statusEl = document.getElementById('bgImageStatus');
+            statusEl.textContent = 'Removing...';
+            statusEl.className = 'text-sm text-blue-600';
+            
+            try {
+                const response = await fetch('upload-bg-image.php', {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    statusEl.textContent = 'Removed successfully!';
+                    statusEl.className = 'text-sm text-green-600';
+                    
+                    // Hide preview
+                    document.getElementById('bgImagePreview').classList.add('hidden');
+                    
+                    setTimeout(() => {
+                        statusEl.textContent = '';
+                    }, 3000);
+                } else {
+                    statusEl.textContent = 'Error: ' + data.error;
+                    statusEl.className = 'text-sm text-red-600';
+                }
+            } catch (error) {
+                statusEl.textContent = 'Remove failed';
+                statusEl.className = 'text-sm text-red-600';
+            }
+        }
+
+        // Password change form
+        document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('current_password').value;
+            const newPassword = document.getElementById('new_password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            const messageDiv = document.getElementById('passwordMessage');
+            
+            // Validate passwords match
+            if (newPassword !== confirmPassword) {
+                showMessage('New passwords do not match', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${BASE_URL}/admin-change-password.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        current_password: currentPassword,
+                        new_password: newPassword
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage('Password changed successfully!', 'success');
+                    document.getElementById('passwordForm').reset();
+                } else {
+                    showMessage(data.error || 'Failed to change password', 'error');
+                }
+            } catch (error) {
+                showMessage('An error occurred. Please try again.', 'error');
+            }
+        });
+        
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('passwordMessage');
+            messageDiv.textContent = message;
+            messageDiv.className = type === 'success' 
+                ? 'mt-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded'
+                : 'mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded';
+            messageDiv.classList.remove('hidden');
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageDiv.classList.add('hidden');
+                }, 3000);
+            }
+        }
+    </script>
 </body>
 </html>

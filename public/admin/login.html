@@ -53,15 +53,12 @@
         id="errorMsg"
         class="hidden mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded"
       ></div>
-
-      <div class="mt-6 text-center text-sm text-gray-600">
-        <p>Default credentials:</p>
-        <p class="font-mono">admin / admin123</p>
-      </div>
     </div>
 
     <script>
-      const BASE_URL = "/robot-barista-pos";
+      // Auto-detect base URL from current path
+      const currentPath = window.location.pathname;
+      const BASE_URL = currentPath.substring(0, currentPath.indexOf('/public'));
 
       document
         .getElementById("loginForm")
@@ -70,6 +67,7 @@
 
           const username = document.getElementById("username").value;
           const password = document.getElementById("password").value;
+          const errorMsg = document.getElementById("errorMsg");
 
           try {
             const response = await fetch(`${BASE_URL}/admin-login.php`, {
@@ -79,14 +77,17 @@
             });
 
             const data = await response.json();
+            
+            console.log('Login response:', data); // Debug
 
             if (data.success) {
               window.location.href = "dashboard.php";
             } else {
-              showError(data.error || "Invalid credentials");
+              showError(data.error || data.debug || "Invalid credentials");
             }
           } catch (error) {
-            showError("Login failed. Please try again.");
+            console.error('Login error:', error); // Debug
+            showError("Login failed. Please try again. Check console for details.");
           }
         });
 

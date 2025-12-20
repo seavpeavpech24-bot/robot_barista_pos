@@ -27,8 +27,8 @@ if (!$product) {
 $currency = $_SESSION['currency'] ?? 'USD';
 
 // Optimize: Get settings and modifiers in parallel using a single query approach
-// Get settings
-$sql = "SELECT * FROM settings WHERE setting_key IN ('exchange_rate_usd_to_khr', 'tax_percent')";
+// Get settings including UI customization
+$sql = "SELECT * FROM settings WHERE setting_key IN ('exchange_rate_usd_to_khr', 'tax_percent', 'ui_navbar_color', 'ui_bg_color', 'ui_primary_color', 'ui_bg_image', 'business_name')";
 $stmt = $db->query($sql);
 $settingsData = $stmt->fetchAll();
 $settings = [];
@@ -37,6 +37,13 @@ foreach ($settingsData as $setting) {
 }
 $exchangeRate = $settings['exchange_rate_usd_to_khr'] ?? 4100;
 $taxPercent = $settings['tax_percent'] ?? 10;
+
+// UI Customization settings
+$navbarColor = $settings['ui_navbar_color'] ?? '#16a34a';
+$bgColor = $settings['ui_bg_color'] ?? '#f3f4f6';
+$primaryColor = $settings['ui_primary_color'] ?? '#16a34a';
+$businessName = $settings['business_name'] ?? 'Robot Barista';
+$bgImage = $settings['ui_bg_image'] ?? '';
 
 // Get size modifiers only if product has modifiers
 $sizeModifiers = [];
@@ -142,14 +149,43 @@ $symbol = $currency === 'USD' ? '$' : '៛';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($product['name']) ?> - <?= t('robot_barista') ?></title>
+    <title><?= htmlspecialchars($product['name']) ?> - <?= htmlspecialchars($businessName) ?></title>
     
     <!-- Critical CSS inline for faster render -->
     <style>
-        body { background-color: #f3f4f6; margin: 0; font-family: system-ui, -apple-system, sans-serif; }
+        :root {
+            --navbar-color: <?= $navbarColor ?>;
+            --bg-color: <?= $bgColor ?>;
+            --primary-color: <?= $primaryColor ?>;
+        }
+        body { 
+            background-color: var(--bg-color); 
+            margin: 0; 
+            font-family: system-ui, -apple-system, sans-serif;
+            <?php if (!empty($bgImage)): ?>
+            background-image: url('../../public/uploads/<?= htmlspecialchars($bgImage) ?>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            <?php endif; ?>
+        }
         .loading { display: flex; justify-content: center; align-items: center; height: 100vh; }
-        .spinner { border: 4px solid #f3f4f6; border-top: 4px solid #ea580c; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        .spinner { border: 4px solid #f3f4f6; border-top: 4px solid var(--primary-color); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .custom-navbar {
+            background: linear-gradient(to right, var(--navbar-color), var(--navbar-color));
+            filter: brightness(0.95);
+        }
+        .custom-primary {
+            background-color: var(--primary-color) !important;
+        }
+        .custom-primary:hover {
+            filter: brightness(0.9);
+        }
+        .custom-primary-text {
+            color: var(--primary-color) !important;
+        }
     </style>
     
     <!-- Khmer font -->
@@ -173,8 +209,8 @@ $symbol = $currency === 'USD' ? '$' : '៛';
     <script src="khqr_lib/khqr-1.0.6.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 </head>
-<body class="bg-gray-100">
-    <header class="bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-lg">
+<body>
+    <header class="custom-navbar text-white shadow-lg">
         <div class="container mx-auto px-4 py-4">
             <a href="index.php" class="text-white hover:text-gray-200">
                 <i class="fas fa-arrow-left"></i> <?= t('back_to_products') ?>
@@ -252,7 +288,7 @@ $symbol = $currency === 'USD' ? '$' : '៛';
                                            class="w-16 text-3xl font-bold text-center bg-transparent border-none focus:outline-none">
                                     <p class="text-xs text-gray-600"><?= t('cups') ?></p>
                                 </div>
-                                <button type="button" onclick="increaseQty()" class="bg-green-500 hover:bg-green-600 text-white w-12 h-12 rounded-lg font-bold text-xl transition">
+                                <button type="button" onclick="increaseQty()" class="custom-primary text-white w-12 h-12 rounded-lg font-bold text-xl transition">
                                     <i class="fas fa-plus"></i>
                                 </button>
                             </div>
@@ -295,7 +331,7 @@ $symbol = $currency === 'USD' ? '$' : '៛';
                     </div>
 
                     <!-- Order Button -->
-                    <button type="button" onclick="processOrder()" class="w-full bg-green-500 text-white py-4 rounded-lg text-xl font-semibold hover:bg-green-600 transition shadow-lg">
+                    <button type="button" onclick="processOrder()" class="w-full custom-primary text-white py-4 rounded-lg text-xl font-semibold transition shadow-lg">
                         <i class="fas fa-check-circle"></i> <?= t('order_now') ?>
                     </button>
                 </div>
@@ -345,7 +381,7 @@ $symbol = $currency === 'USD' ? '$' : '៛';
     <!-- Receipt Modal -->
     <div id="receiptModal" class="hidden fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center">
         <div class="bg-white rounded-lg max-w-md w-full mx-4 p-8 text-center">
-            <i class="fas fa-check-circle text-6xl text-green-500 mb-4"></i>
+            <i class="fas fa-check-circle text-6xl custom-primary-text mb-4"></i>
             <h2 class="text-2xl font-bold mb-4"><?= t('payment_successful') ?></h2>
             <p class="text-lg mb-6"><?= t('need_receipt') ?></p>
             <div class="flex space-x-4">
@@ -844,7 +880,7 @@ $symbol = $currency === 'USD' ? '$' : '៛';
             
             // Show success toast
             const toast = document.createElement('div');
-            toast.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg z-50';
+            toast.className = 'fixed top-4 right-4 custom-primary text-white px-6 py-4 rounded-lg shadow-lg z-50';
             toast.innerHTML = '<i class="fas fa-check-circle mr-2"></i> ' + i18n.saleCompleted;
             document.body.appendChild(toast);
             

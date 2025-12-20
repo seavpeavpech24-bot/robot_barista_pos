@@ -85,6 +85,19 @@
     try {
         $db = Database::getInstance()->getConnection();
         
+        // Get settings for business name
+        $sql = "SELECT setting_value FROM settings WHERE setting_key IN ('business_name', 'business_address', 'business_phone')";
+        $stmt = $db->query($sql);
+        $settingsData = $stmt->fetchAll();
+        $settings = [];
+        foreach ($settingsData as $setting) {
+            $settings[$setting['setting_key']] = $setting['setting_value'];
+        }
+        
+        $businessName = $settings['business_name'] ?? 'Robot Barista';
+        $businessAddress = $settings['business_address'] ?? '';
+        $businessPhone = $settings['business_phone'] ?? '';
+        
         // Get order
         $sql = "SELECT * FROM orders WHERE id = :id";
         $stmt = $db->prepare($sql);
@@ -106,8 +119,13 @@
         
         ?>
         <div class="receipt">
-            <div class="center header">ROBOT BARISTA</div>
-            <div class="center subheader">Self-Service Kiosk</div>
+            <div class="center header"><?= strtoupper(htmlspecialchars($businessName)) ?></div>
+            <?php if ($businessAddress): ?>
+            <div class="center subheader"><?= htmlspecialchars($businessAddress) ?></div>
+            <?php endif; ?>
+            <?php if ($businessPhone): ?>
+            <div class="center subheader"><?= htmlspecialchars($businessPhone) ?></div>
+            <?php endif; ?>
             <div class="line"></div>
             
             <div class="row">
