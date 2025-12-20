@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 25, 2025 at 11:45 AM
+-- Generation Time: Dec 20, 2025 at 05:24 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -167,7 +167,19 @@ INSERT INTO `orders` (`id`, `order_number`, `customer_id`, `customer_name`, `cur
 (29, 'ORD-20251124-5036', NULL, 'Walk-In Customer', 'USD', 82.00, 0.00, 82.00, 'KHQR', '', 'Cancelled', 0, 'Customer paid in KHR: ៛8,200 (Exchange rate: 100) | MD5: 23475acd9b6f5b8a146509bba2ddc788', '2025-11-24 12:57:44', '2025-11-24 12:57:45'),
 (30, 'ORD-20251124-4271', NULL, 'Walk-In Customer', 'USD', 82.00, 0.00, 82.00, 'KHQR', 'Pending', 'Pending', 0, 'Customer paid in KHR: ៛8,200 (Exchange rate: 100) | MD5: c4b93286b833c85ec316d7e2f2663c88', '2025-11-24 12:59:51', '2025-11-24 12:59:51'),
 (31, 'ORD-20251124-6797', NULL, 'Walk-In Customer', 'USD', 0.05, 0.00, 0.05, 'KHQR', '', 'Cancelled', 0, 'Customer paid in KHR: ៛200 (Exchange rate: 4,000) | MD5: f611b155c48797c92a43e98bab438785', '2025-11-24 13:02:40', '2025-11-24 13:03:04'),
-(32, 'ORD-20251124-8897', NULL, 'Walk-In Customer', 'USD', 0.10, 0.00, 0.10, 'KHQR', 'Paid', 'Preparing', 0, 'Customer paid in KHR: ៛100 (Exchange rate: 1,000) | MD5: e060f0885c3c5d2b2f4f826df7523fd7\nTransaction ID: N/A | Bank: N/A | Time: 2025-11-24 14:03:40', '2025-11-24 13:03:32', '2025-11-24 13:03:40');
+(32, 'ORD-20251124-8897', NULL, 'Walk-In Customer', 'USD', 0.10, 0.00, 0.10, 'KHQR', 'Paid', 'Preparing', 0, 'Customer paid in KHR: ៛100 (Exchange rate: 1,000) | MD5: e060f0885c3c5d2b2f4f826df7523fd7\nTransaction ID: N/A | Bank: N/A | Time: 2025-11-24 14:03:40', '2025-11-24 13:03:32', '2025-11-24 13:03:40'),
+(33, 'ORD-20251125-4454', NULL, 'Walk-In Customer', 'USD', 0.10, 0.00, 0.10, 'KHQR', '', 'Cancelled', 0, 'Customer paid in USD: $0.10 | MD5: 46b783b9b51705693704650edc59eec2', '2025-11-25 11:40:06', '2025-11-25 11:40:10'),
+(34, 'ORD-20251125-0289', NULL, 'Walk-In Customer', 'USD', 0.60, 0.00, 0.60, 'KHQR', '', 'Cancelled', 0, 'Customer paid in USD: $0.60 | MD5: a8e8dfced3ea664fcdc6ae691bfb7aa2', '2025-11-25 11:42:09', '2025-11-25 11:42:12'),
+(35, 'ORD-20251202-8072', NULL, 'Walk-In Customer', 'USD', 10.00, 0.00, 10.00, 'KHQR', '', 'Cancelled', 0, 'Customer paid in USD: $10.00 | MD5: 74f8581e6d335675e370465e67fa271d', '2025-12-02 08:18:01', '2025-12-02 08:18:06'),
+(36, 'ORD-20251202-6841', NULL, 'Walk-In Customer', 'USD', 10.00, 0.00, 10.00, 'KHQR', '', 'Cancelled', 0, 'Customer paid in USD: $10.00 | MD5: 188de3f297aed67f75f69c6171d48381', '2025-12-02 08:18:36', '2025-12-02 08:18:40'),
+(37, 'ORD-20251202-3267', NULL, 'Walk-In Customer', 'USD', 10.00, 0.00, 10.00, 'KHQR', '', 'Cancelled', 0, 'Customer paid in KHR: ៛41,000 (Exchange rate: 4,100) | MD5: 7a1a28afe4c1a819137e2fcbc52cc8de', '2025-12-02 08:19:42', '2025-12-02 08:19:47'),
+(38, 'ORD-20251202-6818', NULL, 'Walk-In Customer', 'USD', 0.01, 0.00, 0.01, 'KHQR', 'Paid', 'Preparing', 0, 'Customer paid in USD: $0.01 | MD5: f8c116848e806b93364dc8f7b005d8b3\nTransaction ID: N/A | Bank: N/A | Time: 2025-12-02 09:23:27', '2025-12-02 08:23:01', '2025-12-02 08:23:27'),
+(39, 'ORD-20251215-7048', NULL, 'Walk-In Customer', 'USD', 0.01, 0.00, 0.01, 'KHQR', 'Paid', 'Preparing', 0, 'Customer paid in KHR: ៛100 (Exchange rate: 10,000) | MD5: 9a864848edf952bf2642c0300bad0d9b\nTransaction ID: N/A | Bank: N/A | Time: 2025-12-15 11:50:57', '2025-12-15 10:50:30', '2025-12-15 10:50:57'),
+(40, 'ORD-20251215-9995', NULL, 'Walk-In Customer', 'USD', 0.01, 0.00, 0.01, 'KHQR', '', 'Cancelled', 0, 'Customer paid in KHR: ៛100 (Exchange rate: 10,000) | MD5: 9f0b48098a2710478cdf7774ebd2d4dc', '2025-12-15 11:21:11', '2025-12-15 11:22:02'),
+(41, 'ORD-20251215-0374', NULL, 'Walk-In Customer', 'USD', 0.01, 0.00, 0.01, 'KHQR', '', 'Cancelled', 0, 'Customer paid in USD: $0.01 | MD5: 915bddebd8b675234d6c71e62a5f78c2', '2025-12-15 11:25:11', '2025-12-15 11:25:57'),
+(42, 'ORD-20251215-6661', NULL, 'Walk-In Customer', 'USD', 0.01, 0.00, 0.01, 'KHQR', '', 'Cancelled', 0, 'Customer paid in USD: $0.01 | MD5: 1253d9665be004f16129d1903acdd7e2', '2025-12-15 11:30:43', '2025-12-15 11:30:46'),
+(43, 'ORD-20251215-9919', NULL, 'seavpeav', 'USD', 0.01, 0.00, 0.01, 'KHQR', 'Paid', 'Preparing', 0, 'Customer paid in KHR: ៛100 (Exchange rate: 10,000) | MD5: 95f07859626ef1674262d92f4f7f7757\nTransaction ID: N/A | Bank: N/A | Time: 2025-12-15 13:06:08', '2025-12-15 12:05:45', '2025-12-15 12:06:08'),
+(44, 'ORD-20251220-7592', NULL, 'Walk-In Customer', 'USD', 0.01, 0.00, 0.01, 'KHQR', '', 'Cancelled', 0, 'Customer paid in KHR: ៛100 (Exchange rate: 10,000) | MD5: 17300ce34bdf5202e21c17abb6fbbf08', '2025-12-20 04:04:09', '2025-12-20 04:04:10');
 
 -- --------------------------------------------------------
 
@@ -225,7 +237,19 @@ INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `product_name`, `quan
 (32, 29, 12, 'Brownie', 1, 82.00, '{\"size\":\"Small\"}', 82.00),
 (33, 30, 12, 'Brownie', 1, 82.00, '{\"size\":\"Small\"}', 82.00),
 (34, 31, 4, 'Americano', 1, 0.05, '{\"size\":\"Small\"}', 0.05),
-(35, 32, 4, 'Americano', 1, 0.10, '{\"size\":\"Small\"}', 0.10);
+(35, 32, 4, 'Americano', 1, 0.10, '{\"size\":\"Small\"}', 0.10),
+(36, 33, 4, 'Americano', 1, 0.10, '{\"size\":\"Small\"}', 0.10),
+(37, 34, 4, 'Americano', 1, 0.60, '{\"size\":\"Medium\"}', 0.60),
+(38, 35, 4, 'Americano', 1, 10.00, '{\"size\":\"Small\"}', 10.00),
+(39, 36, 4, 'Americano', 1, 10.00, '{\"size\":\"Small\"}', 10.00),
+(40, 37, 4, 'Americano', 1, 10.00, '{\"size\":\"Small\"}', 10.00),
+(41, 38, 4, 'Americano', 1, 0.01, '{\"size\":\"Small\"}', 0.01),
+(42, 39, 4, 'Americano', 1, 0.01, '{\"size\":\"Small\"}', 0.01),
+(43, 40, 4, 'Americano', 1, 0.01, '{\"size\":\"Small\"}', 0.01),
+(44, 41, 4, 'Americano', 1, 0.01, '{\"size\":\"Small\"}', 0.01),
+(45, 42, 4, 'Americano', 1, 0.01, '{\"size\":\"Small\"}', 0.01),
+(46, 43, 4, 'Americano', 1, 0.01, '{\"size\":\"Small\"}', 0.01),
+(47, 44, 4, 'Americano', 1, 0.01, '{\"size\":\"Small\"}', 0.01);
 
 -- --------------------------------------------------------
 
@@ -280,7 +304,7 @@ INSERT INTO `products` (`id`, `category_id`, `name`, `description`, `image`, `pr
 (1, 1, 'Espresso', 'Strong and bold coffee', '1763901074_d1973eff377fb3477c8be70b5151f87b.jpg', 2.50, 10250.00, 1, 1, 0, '2025-11-23 11:18:02', '2025-11-23 12:31:14'),
 (2, 1, 'Cappuccino', 'Espresso with steamed milk foam', '1763901019_cappuccino.jpg', 3.50, 14350.00, 1, 1, 0, '2025-11-23 11:18:02', '2025-11-23 12:30:19'),
 (3, 1, 'Latte', 'Smooth espresso with milk', '1763901136_latte.jpg', 3.75, 15375.00, 1, 1, 0, '2025-11-23 11:18:02', '2025-11-23 12:32:16'),
-(4, 1, 'Americano', 'Espresso with hot water', '1763900997_americano.jpg', 0.10, 100.00, 1, 1, 0, '2025-11-23 11:18:02', '2025-11-24 13:03:22'),
+(4, 1, 'Americano', 'Espresso with hot water', '1763900997_americano.jpg', 0.01, 100.00, 1, 1, 0, '2025-11-23 11:18:02', '2025-12-15 12:18:03'),
 (5, 2, 'Green Tea', 'Fresh green tea', '1763901109_0732b8984fc55601ebb42da28d87de9b.jpg', 2.00, 8200.00, 1, 1, 0, '2025-11-23 11:18:02', '2025-11-23 12:31:49'),
 (6, 2, 'Milk Tea', 'Classic milk tea', '1763901156_milk-tea.jpg', 3.00, 12300.00, 1, 1, 0, '2025-11-23 11:18:02', '2025-11-23 12:32:36'),
 (7, 3, 'Orange Juice', 'Freshly squeezed', '1763901197_orange-juice.jpg', 3.50, 14350.00, 1, 1, 0, '2025-11-23 11:18:02', '2025-11-23 12:33:17'),
@@ -330,19 +354,23 @@ CREATE TABLE `settings` (
 --
 
 INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `updated_at`) VALUES
-(1, 'exchange_rate_usd_to_khr', '4000', '2025-11-24 13:06:23'),
+(1, 'exchange_rate_usd_to_khr', '10000', '2025-12-15 10:50:16'),
 (2, 'tax_percent', '0', '2025-11-23 13:10:53'),
 (3, 'khqr_merchant_id', '', '2025-11-24 13:14:06'),
 (4, 'khqr_bank_account', '', '2025-11-24 13:14:06'),
-(5, 'khqr_merchant_name', '', '2025-11-24 13:14:06'),
+(5, 'khqr_merchant_name', '', '2025-12-15 10:59:27'),
 (6, 'printer_ip', '', '2025-11-23 12:26:24'),
 (7, 'printer_port', '', '2025-11-23 12:26:24'),
-(8, 'business_name', 'Robot Barista Cafe', '2025-11-23 11:18:02'),
+(8, 'business_name', 'Robot Barista Cafe', '2025-12-20 03:41:17'),
 (9, 'business_address', 'Phnom Penh, Cambodia', '2025-11-23 11:18:02'),
-(10, 'business_phone', '+855 12 345 678', '2025-11-23 11:18:02'),
+(10, 'business_phone', '+855 12 345 678 ', '2025-12-15 10:58:14'),
 (11, 'printer_enabled', '1', '2025-11-23 13:23:06'),
 (12, 'printer_type', 'network', '2025-11-23 13:23:06'),
-(13, 'printer_paper_width', '80', '2025-11-23 13:23:06');
+(13, 'printer_paper_width', '80', '2025-11-23 13:23:06'),
+(14, 'ui_navbar_color', '#16a34a', '2025-12-20 03:38:02'),
+(15, 'ui_bg_color', '#ffffff', '2025-12-20 03:40:44'),
+(16, 'ui_primary_color', '#16a34a', '2025-12-20 03:38:02'),
+(21, 'ui_bg_image', '', '2025-12-20 04:04:16');
 
 -- --------------------------------------------------------
 
@@ -474,13 +502,13 @@ ALTER TABLE `modifiers`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
 
 --
 -- AUTO_INCREMENT for table `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
 
 --
 -- AUTO_INCREMENT for table `print_logs`
@@ -504,13 +532,13 @@ ALTER TABLE `product_modifiers`
 -- AUTO_INCREMENT for table `settings`
 --
 ALTER TABLE `settings`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Constraints for dumped tables
